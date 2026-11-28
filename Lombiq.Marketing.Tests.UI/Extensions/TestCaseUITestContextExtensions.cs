@@ -181,7 +181,6 @@ public static class TestCaseUITestContextExtensions
 
     private static void AddAppLogFilter(OrchardCoreUITestExecutorConfiguration configuration) =>
         configuration.AppLogFilters["Lombiq.Marketing"] = logEntry =>
-            logEntry.Level >= LogLevel.Error &&
             !IsExpectedPirschShortUrlError(logEntry);
 
     // Since we don't want to send real data, we have to suppress these.
