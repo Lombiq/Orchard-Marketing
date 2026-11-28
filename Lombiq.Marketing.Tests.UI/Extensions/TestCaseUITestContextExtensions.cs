@@ -10,7 +10,6 @@ using Shouldly;
 using System;
 using System.Linq;
 using System.Threading.Tasks;
-using LogLevel = Microsoft.Extensions.Logging.LogLevel;
 
 namespace Lombiq.Marketing.Tests.UI.Extensions;
 
