@@ -153,8 +153,7 @@ public static class TestCaseUITestContextExtensions
 
     public static void SetPirschClientTrackerConfiguration(this OrchardCoreUITestExecutorConfiguration configuration)
     {
-        configuration.AssertAppLogsAsync = app =>
-            app.LogsShouldNotContainAsync(logEntry => IsUnexpectedAppLog(logEntry), configuration.TestCancellationToken);
+        AddAppLogFilter(configuration);
 
         configuration.WithIgnoreExpectedNotFoundResponseFilter("/secret-sauce/pv");
         configuration.OrchardCoreConfiguration.BeforeAppStart +=
@@ -174,16 +173,16 @@ public static class TestCaseUITestContextExtensions
 
     public static void SetShortUrlConfiguration(this OrchardCoreUITestExecutorConfiguration configuration)
     {
-        configuration.AssertAppLogsAsync = app =>
-            app.LogsShouldNotContainAsync(logEntry => IsUnexpectedAppLog(logEntry), configuration.TestCancellationToken);
+        AddAppLogFilter(configuration);
 
         configuration.WithIgnoreExpectedNotFoundResponseFilter("/jmp/marketing-short-url");
         configuration.WithIgnoreExpectedNotFoundResponseFilter("/jmp/marketing-short-url-updated");
     }
 
-    private static bool IsUnexpectedAppLog(IApplicationLogEntry logEntry) =>
-        logEntry.Level >= LogLevel.Error &&
-        !IsExpectedPirschShortUrlError(logEntry);
+    private static void AddAppLogFilter(OrchardCoreUITestExecutorConfiguration configuration) =>
+        configuration.AppLogFilters["Lombiq.Marketing"] = logEntry =>
+            logEntry.Level >= LogLevel.Error &&
+            !IsExpectedPirschShortUrlError(logEntry);
 
     // Since we don't want to send real data, we have to suppress these.
     private static bool IsExpectedPirschShortUrlError(IApplicationLogEntry logEntry) =>
