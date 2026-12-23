@@ -128,7 +128,7 @@ public static class TestCaseUITestContextExtensions
 
     public static async Task TestPirschClientSideTrackingAutomaticInjectionAsync(this UITestContext context)
     {
-        AssertPirschSnippet(context.Driver.ShouldNotBeNull().PageSource, "pianjs", "test");
+        AssertPirschSnippet(context.Driver.PageSource, "pianjs", "test");
 
         await context.SignInDirectlyAndGoToDashboardAsync();
         await context.ClickThroughAdminMenuAsync("settings", "marketing", "marketing-pirsch");
